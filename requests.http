@@ -1,0 +1,66 @@
+### File variables
+@baseUrl = http://localhost:8080/api
+@bookId = 1
+@author1Id = 1
+@author2Id = 2
+
+### Add a new book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Book Title",
+  "isbn": "0123456789",
+  "authorIds": [{{author1Id}}]
+}
+
+### Get all books
+GET {{baseUrl}}/books
+
+### Get a book with a specific ID
+GET {{baseUrl}}/books/{{bookId}}
+
+### Update a book with a specific ID
+PUT {{baseUrl}}/books/{{bookId}}
+Content-Type: application/json
+
+{
+  "title": "New Title",
+  "authorIds": [{{author1Id}}, {{author2Id}}]
+}
+
+### Delete a book with a specific ID
+DELETE {{baseUrl}}/books/{{bookId}}
+
+### Add an author to a book with a specific ID
+PUT {{baseUrl}}/books/{{bookId}}/authors/{{author2Id}}
+
+### Remove an author from a book with a specific ID
+DELETE {{baseUrl}}/books/{{bookId}}/authors/{{author2Id}}
+
+### Add a new author
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "firstName": "Author Name",
+  "lastName": "Last Name"
+}
+
+### Get all authors
+GET {{baseUrl}}/authors
+
+### Get an author with a specific ID
+GET {{baseUrl}}/authors/{{author1Id}}
+
+### Update an author with a specific ID
+PUT {{baseUrl}}/authors/{{author1Id}}
+Content-Type: application/json
+
+{
+  "firstName": "New First Name",
+  "lastName": "New Last Name"
+}
+
+### Delete an author with a specific ID
+DELETE {{baseUrl}}/authors/{{author1Id}}
