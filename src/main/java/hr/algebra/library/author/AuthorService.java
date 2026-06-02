@@ -22,6 +22,7 @@ public class AuthorService {
         Author author = new Author();
         author.setFirstName(dto.firstName());
         author.setLastName(dto.lastName());
+        author.setIsni(dto.isni());
 
         repository.save(author);
         return convertToDto(author);
@@ -60,7 +61,8 @@ public class AuthorService {
         return new AuthorReponseDto(
                 author.getId(),
                 author.getFirstName(),
-                author.getLastName()
+                author.getLastName(),
+                author.getIsni()
         );
     }
 }

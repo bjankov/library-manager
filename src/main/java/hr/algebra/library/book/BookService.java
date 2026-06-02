@@ -11,6 +11,7 @@ import hr.algebra.library.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,9 +27,7 @@ public class BookService {
 
     @Transactional
     public BookResponseDto create(BookCreationDto creationDto) {
-        Book book = new Book();
-        book.setTitle(creationDto.title());
-        book.setIsbn(creationDto.isbn());
+        Book book = new Book(creationDto.title(), creationDto.isbn());
 
         creationDto.authorIds().forEach(authorId -> {
             Author author = authorRepository.findById(authorId).
@@ -59,11 +58,12 @@ public class BookService {
 
         book.setTitle(updateDto.title());
 
-        book.getAuthors().clear();
+        new HashSet<>(book.getAuthors()).forEach(book::removeAuthor);
+
         updateDto.authorIds().forEach(authorId -> {
             Author author = authorRepository.findById(authorId)
                     .orElseThrow(() -> new ResourceNotFoundException(Author.class, authorId));
-            book.getAuthors().add(author);
+            book.addAuthor(author);
         });
 
         return convertToDto(book);
@@ -114,7 +114,8 @@ public class BookService {
                         .map(author -> new AuthorReponseDto(
                                 author.getId(),
                                 author.getFirstName(),
-                                author.getLastName()))
+                                author.getLastName(),
+                                author.getIsni()))
                         .collect(Collectors.toSet())
         );
     }

@@ -2,65 +2,43 @@ package hr.algebra.library.author;
 
 import hr.algebra.library.book.Book;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
+@Getter
+@NoArgsConstructor
+@RequiredArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@ToString(onlyExplicitlyIncluded = true)
 @Entity
 @Table(name="authors")
 public class Author {
+    @ToString.Include
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Setter
+    @NonNull
+    @ToString.Include
     @Column(nullable = false)
     private String firstName;
 
+    @Setter
+    @NonNull
+    @ToString.Include
     @Column(nullable = false)
     private String lastName;
 
+    @Setter
+    @NonNull
+    @ToString.Include
+    @EqualsAndHashCode.Include
+    @Column(nullable = false)
+    private String isni;
+
     @ManyToMany(mappedBy = "authors")
     private final Set<Book> books = new HashSet<>();
-
-    public Author() {
-    }
-
-    public Author(Long id, String firstName, String lastName) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public Set<Book> getBooks() {
-        return books;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("Author[%d]: %s %s", id, firstName, lastName);
-    }
 }
